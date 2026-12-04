@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070d">
+  <title>Prettier than the moon</title>
+  <style>
+    :root { color-scheme: dark; }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(21, 35, 58, .38), transparent 60%),
+        #05070d;
+      color: #e8edf8;
+    }
+
+    .sky {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: var(--size, 2px);
+      height: var(--size, 2px);
+      border-radius: 50%;
+      background: #eaf3ff;
+      opacity: var(--opacity, .7);
+      box-shadow: 0 0 7px rgba(190, 217, 255, .75);
+      animation: twinkle var(--duration, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+
+    .scene {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1.5rem, 4vh, 2.75rem);
+      transform: translateY(-1vh);
+    }
+
+    .moon-wrap {
+      width: clamp(290px, 78vw, 540px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      animation: moon-hop 5.5s ease-in-out infinite;
+      filter:
+        drop-shadow(0 0 26px rgba(157, 195, 255, .27))
+        drop-shadow(0 0 78px rgba(103, 153, 226, .16));
+    }
+
+    .moon {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      shape-rendering: crispEdges;
+      image-rendering: pixelated;
+    }
+
+    h1 {
+      margin: 0;
+      color: #e7edf7;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      font-size: clamp(1.6rem, 5vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: .055em;
+      text-align: center;
+      text-shadow: 0 0 24px rgba(193, 216, 255, .25);
+    }
+
+    @keyframes twinkle {
+      from { opacity: .25; transform: scale(.75); }
+      to   { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes moon-hop {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    @media (max-width: 480px) {
+      .moon-wrap { width: min(82vw, 400px); }
+      .scene { gap: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sky" aria-label="A detailed pixelated moon in a starry night sky">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
+    <div class="scene">
+      <div class="moon-wrap" aria-hidden="true">
+        <svg class="moon" viewBox="0 0 40 40" role="img" aria-label="Detailed pixelated full moon">
+          <defs>
+            <linearGradient id="lunar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5f8ff"/>
+              <stop offset=".48" stop-color="#d8e5f6"/>
+              <stop offset="1" stop-color="#a9bdd8"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Stepped pixel silhouette -->
+          <path fill="url(#lunar)" d="
+            M16 2h8v1h4v2h3v3h2v4h2v4h1v8h-1v4h-2v4h-3v3h-4v2h-4v1h-8v-1h-4v-2H8v-2H5v-3H3v-4H2v-4H1v-8h1v-4h2V8h3V5h4V3h5z"/>
+
+          <!-- Soft, pixel-stepped lunar shadows -->
+          <g fill="#879fbe" opacity=".4">
+            <path d="M6 26h3v2h3v2h5v2h-4v-1h-4v-2H7z"/>
+            <path d="M19 31h5v-1h4v-2h3v3h-3v2h-5v1h-4z"/>
+            <path d="M32 24h2v4h-2v2h-2v-4h2z"/>
+            <path d="M27 8h3v2h2v3h-3v-2h-2z"/>
+            <path d="M8 10h2v3H8v2H6v-3h2z"/>
+          </g>
+
+          <!-- Large craters -->
+          <g fill="#92a9c7" opacity=".56">
+            <path d="M12 9h3v1h3v2h1v4h-2v2h-5v-1h-2v-3h-1v-3h2v-2h1z"/>
+            <path d="M23 7h4v1h3v2h1v4h-2v2h-4v-1h-3v-2h-1v-4h2z"/>
+            <path d="M18 20h4v1h4v2h2v4h-2v2h-4v1h-4v-2h-3v-3h1v-4h2z"/>
+            <path d="M7 19h3v1h3v2h1v3h-2v2h-4v-1H6v-3h-1v-2h2z"/>
+            <path d="M28 18h3v1h2v2h-1v3h-3v-1h-2v-3h1z"/>
+          </g>
+
+          <!-- Crater rims and highlights -->
+          <g fill="#f4f7ff" opacity=".42">
+            <path d="M12 9h4v1h3v2h-2v-1h-4v2h-1z"/>
+            <path d="M24 7h4v1h3v2h-2V9h-4v2h-2V8h1z"/>
+            <path d="M19 20h4v1h4v2h-2v-1h-5v2h-2v-3h1z"/>
+            <path d="M7 19h3v1h3v2h-2v-1H8v2H6v-3h1z"/>
+          </g>
+
+          <!-- Small pits and surface marks -->
+          <g fill="#8098b7" opacity=".48">
+            <path d="M19 9h1v1h2v2h-2v1h-2v-2h1z"/>
+            <path d="M9 16h2v1h1v2h-2v-1H9z"/>
+            <path d="M29 15h2v1h1v2h-2v-1h-1z"/>
+            <path d="M14 27h2v1h2v2h-3v-1h-1z"/>
+            <path d="M25 28h2v1h2v1h-3v1h-2v-2h1z"/>
+            <path d="M17 5h2v1h2v1h-3v1h-1z"/>
+            <path d="M6 23h1v2H6z"/>
+            <path d="M32 19h1v2h-1z"/>
+          </g>
+
+          <!-- Cool reflected light -->
+          <g fill="#fff" opacity=".35">
+            <path d="M15 4h7v1h-5v1h-3V5h1z"/>
+            <path d="M8 8h1v3H8z"/>
+            <path d="M11 6h2v1h-2z"/>
+            <path d="M22 17h2v1h-2z"/>
+            <path d="M12 31h4v1h-4z"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1>Prettier than the moon</h1>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const field = document.getElementById("stars");
+      const count = 115;
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty("--size", `${Math.random() < 0.15 ? 3 : 1 + Math.random()}px`);
+        star.style.setProperty("--opacity", `${0.25 + Math.random() * 0.65}`);
+        star.style.setProperty("--duration", `${3 + Math.random() * 5}s`);
+        star.style.setProperty("--delay", `${-Math.random() * 7}s`);
+        field.appendChild(star);
+      }
+    })();
+  </script>
+</body>
+</html>
